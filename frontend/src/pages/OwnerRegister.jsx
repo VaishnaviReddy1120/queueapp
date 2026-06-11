@@ -27,7 +27,7 @@ function OwnerRegister() {
     setError('')
 
     try {
-      const res = await fetch('http://localhost:3001/api/shop/register', {
+      const res = await fetch('https://queueapp-backend.onrender.com/api/shop/register', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ shopName, pin })

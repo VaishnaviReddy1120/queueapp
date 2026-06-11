@@ -17,7 +17,7 @@ function OwnerLogin() {
     setError('')
 
     try {
-      const res = await fetch('http://localhost:3001/api/shop/login', {
+      const res = await fetch('https://queueapp-backend.onrender.com/api/shop/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ shopCode: shopCode.toUpperCase(), pin })

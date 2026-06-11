@@ -13,7 +13,7 @@ function JoinQueue() {
   useEffect(() => {
     const checkShop = async () => {
       try {
-        const res = await fetch(`http://localhost:3001/api/queue/${shopCode}`)
+        const res = await fetch(`https://queueapp-backend.onrender.com/api/queue/${shopCode}`)
         const data = await res.json()
         if (data.success) {
           setShop(data.shop)
@@ -36,7 +36,7 @@ function JoinQueue() {
     setError('')
 
     try {
-      const res = await fetch('http://localhost:3001/api/queue/join', {
+      const res = await fetch('https://queueapp-backend.onrender.com/api/queue/join', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ shopCode, customerName })

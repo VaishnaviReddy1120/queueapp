@@ -15,7 +15,7 @@ function QueueStatus() {
 
   useEffect(() => {
     // connect to socket.io server
-    const socket = io('http://localhost:3001')
+    const socket = io('https://queueapp-backend.onrender.com')
 
     // join this shop's room to get live updates
     socket.on('connect', () => {

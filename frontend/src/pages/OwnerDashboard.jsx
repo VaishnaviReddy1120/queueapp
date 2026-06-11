@@ -19,7 +19,7 @@ function OwnerDashboard() {
   // fetch queue from backend
   const fetchQueue = async () => {
     try {
-      const res = await fetch(`http://localhost:3001/api/queue/${shopCode}`)
+      const res = await fetch(`https://queueapp-backend.onrender.com/api/queue/${shopCode}`)
       const data = await res.json()
       if (data.success) {
         setQueue(data.queue)
@@ -34,7 +34,7 @@ function OwnerDashboard() {
     fetchQueue()
 
     // connect to socket.io
-    const socket = io('http://localhost:3001')
+    const socket = io('https://queueapp-backend.onrender.com')
     socket.on('connect', () => {
       socket.emit('join-shop-room', shopCode)
     })
@@ -50,7 +50,7 @@ function OwnerDashboard() {
   // toggle queue open/close
   const handleToggle = async () => {
     try {
-      const res = await fetch('http://localhost:3001/api/shop/toggle', {
+      const res = await fetch('https://queueapp-backend.onrender.com/api/shop/toggle', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ shopCode })
@@ -70,7 +70,7 @@ function OwnerDashboard() {
   const handleNext = async () => {
     setLoading(true)
     try {
-      const res = await fetch('http://localhost:3001/api/queue/next', {
+      const res = await fetch('https://queueapp-backend.onrender.com/api/queue/next', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ shopCode })
@@ -92,7 +92,7 @@ function OwnerDashboard() {
   // mark no show
   const handleNoShow = async () => {
     try {
-      const res = await fetch('http://localhost:3001/api/queue/noshow', {
+      const res = await fetch('https://queueapp-backend.onrender.com/api/queue/noshow', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ shopCode })
